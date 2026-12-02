@@ -19,9 +19,9 @@ The site uses [Mintlify](https://www.mintlify.com/docs). Pages are MDX files wit
 | Path | Contents |
 | --- | --- |
 | `docs.json` | Site configuration, navigation, colors, and navbar links |
-| `introduction.mdx`, `quickstart.mdx`, `authentication.mdx` | Getting started guides |
+| `introduction.mdx` | Introduction to Alphacast |
 | `concepts/`, `uploading/`, `providers/` | Core concepts, data uploads, and data providers |
-| `api/` | HTTP API reference |
+| `api/` | HTTP API quickstart, authentication and reference |
 | `python-sdk/` | Python SDK guides and reference |
 | `mcp/` | MCP setup, tools, and prompting guides |
 | `steps/` | Pipeline step documentation |
