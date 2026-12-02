@@ -235,7 +235,7 @@
           {
             "group": "Get started",
             "pages": [
-              "quickstart",
+              "api/quickstart",
               "authentication",
               "api/overview",
               "api/errors"
@@ -321,6 +321,10 @@
     ]
   },
   "redirects": [
+    {
+      "source": "/quickstart",
+      "destination": "/api/quickstart"
+    },
     {
       "source": "/concepts/data-providers",
       "destination": "/providers/overview"
