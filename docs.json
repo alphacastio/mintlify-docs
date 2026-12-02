@@ -323,7 +323,8 @@
   "redirects": [
     {
       "source": "/quickstart",
-      "destination": "/api/quickstart"
+      "destination": "/api/quickstart",
+      "permanent": true
     },
     {
       "source": "/concepts/data-providers",
