@@ -14,7 +14,7 @@ GET https://api.alphacast.io/datasets/{dataset_id}
 
 <span id="get-dataset-metadata" style={{ scrollMarginTop: "8rem" }} />
 
-Requires [Basic Auth](/authentication). You can get datasets in repositories that you have permission on, and in public repositories.
+Requires [Basic Auth](/api/authentication). You can get datasets in repositories that you have permission on, and in public repositories.
 
 ## Path parameters
 
@@ -153,7 +153,7 @@ The field name is spelled `inferedFreq`.
 PUT https://api.alphacast.io/datasets/{dataset_id}
 ```
 
-Requires [Basic Auth](/authentication) and `Admin` or `Owner` permission on the dataset.
+Requires [Basic Auth](/api/authentication) and `Admin` or `Owner` permission on the dataset.
 
 <ParamField body="name" type="string" required>The new name. To move a dataset without renaming it, send its current name.</ParamField>
 <ParamField body="repositoryId" type="integer">Repository to move the dataset to. You need `Write` permission on it. That repository cannot already have a dataset with the same name.</ParamField>

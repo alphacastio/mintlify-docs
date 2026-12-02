@@ -236,7 +236,7 @@
             "group": "Get started",
             "pages": [
               "api/quickstart",
-              "authentication",
+              "api/authentication",
               "api/overview",
               "api/errors"
             ]
@@ -321,6 +321,11 @@
     ]
   },
   "redirects": [
+    {
+      "source": "/authentication",
+      "destination": "/api/authentication",
+      "permanent": true
+    },
     {
       "source": "/quickstart",
       "destination": "/api/quickstart",
