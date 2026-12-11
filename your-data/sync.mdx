@@ -38,20 +38,24 @@ Keep the same column structure in the source file. If a sync fails, check that t
 
 ## Sync files from SharePoint or OneDrive
 
-This syncs documents into a repository's [Files](/your-data/files) tab. You need **Admin** access to the repository.
+Sync a private Microsoft 365 folder into a repository’s [Files](/your-data/files) tab. You need **Admin** access to the destination repository. Choose a repository whose members should have access to the synced documents.
 
 <Steps>
   <Step title="Add a source">
     Open the repository's **Settings**. Under **External Sync Sources**, click **Add Sync Source**.
   </Step>
   <Step title="Connect Microsoft 365">
-    Click **Connect Microsoft Account** and sign in.
+    Click **Connect Microsoft Account** and sign in with the account that can read the source folder. If Microsoft asks for admin approval, see [Microsoft permissions](#microsoft-permissions). When you return to Alphacast, reopen **Add Sync Source** if needed.
   </Step>
   <Step title="Choose a folder">
-    Select **SharePoint** or **OneDrive**, browse to the folder and click **Select This Folder**.
+    For **SharePoint**, select the site and document library. For **OneDrive**, open your drive. Browse to the folder and click **Select This Folder** to include its files and subfolders.
+
+    <Frame>
+      <img src="/images/app/sharepoint-folder.png" alt="SharePoint folder picker showing a sample PDF in Documents › Reports and the Select This Folder button" />
+    </Frame>
   </Step>
   <Step title="Create the source">
-    Enter a **Name** and choose a **Sync Frequency**: **Manual only**, **Every hour**, **Daily** or **Weekly**. Click **Create Sync Source**.
+    Check the **Name** and **Selected Location**. **Sync Frequency** defaults to **Manual only**. For scheduled updates, choose **Every hour**, **Daily** or **Weekly**. Click **Create Sync Source**.
   </Step>
 </Steps>
 
@@ -59,11 +63,35 @@ This syncs documents into a repository's [Files](/your-data/files) tab. You need
   <img src="/images/app/sync-sources.jpg" alt="External Sync Sources section with the Add Sync Source button" />
 </Frame>
 
-From the list, you can run a sync, disable or enable the source, and delete it. You can also turn on **Auto-extract files on sync** to process files for AI search. The list shows the last sync time and any error.
+### Verify the first sync
+
+1. Put a test PDF in the source folder. If you want to search its contents with AI, turn on **Auto-extract files on sync** in **External Sync Sources** before running the first sync.
+2. Click the play button on the source row to sync now. Open the repository’s **Files** tab and check that the PDF appears in the expected folder.
+3. Once the file shows **AI Ready**, ask Alphacast AI about a distinctive phrase in the PDF and open its citation. If the file was synced before you enabled extraction, open it and click **Process Document**. See [file processing statuses](/your-data/files#make-a-file-searchable).
+
+<Frame>
+  <img src="/images/app/sharepoint-sync-controls.png" alt="Example sync source showing the Daily schedule, the play button, and Auto-extract files on sync enabled" />
+</Frame>
+
+If you previously uploaded the same PDF manually, the two copies can coexist. Alphacast tracks synced documents by their SharePoint ID. Verify the synced copy and its citation before removing a manual upload.
+
+You can disable or re-enable the source in **External Sync Sources**. The list shows the last sync time and any error.
 
 <Warning>
   Deleting a sync source also deletes all the files that it synced into Alphacast.
 </Warning>
+
+### Microsoft permissions
+
+Alphacast uses its existing Microsoft application. Your team can connect through Microsoft sign-in without creating an app, setting up an endpoint, inviting an Alphacast guest, or sharing a token or certificate. If your organization requires approval, ask your Microsoft 365 administrator to review the **Alphacast** app and its delegated permissions.
+
+| Permission | What Alphacast uses it for |
+| --- | --- |
+| `User.Read` | Identify the connected Microsoft account. |
+| `Sites.Read.All` and `Files.Read.All` | Browse SharePoint sites and read files the connected account can access. |
+| `offline_access` | Keep the connection active for scheduled syncs between sign-ins. |
+
+The selected folder controls what Alphacast copies into the repository. The Microsoft account’s permissions control what the connection can read. To limit that access, use a dedicated account with read access only to the intended content.
 
 ## Refresh a dataset now
 
